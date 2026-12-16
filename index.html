@@ -1,341 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0d0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="L2 Prep">
 <title>L2 Prep · 22-week plan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b93ff'/%3E%3Cstop offset='1' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Menlo,monospace' font-weight='700' font-size='14' text-anchor='middle' fill='%230c0d10'%3EL2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f5f1;--panel:#fff;--ink:#121212;--muted:#6a6a6a;--line:#e2dfd6;--soft:#efede6;
-  --dsa:#d1452f;--ml:#2f6fd1;--genai:#7a3fd1;--design:#0f8a6a;--lld:#c27a00;--fde:#c2337a;--review:#6b6b6b;
-  --font:"Schibsted Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--panel:#191919;--ink:#efefef;--muted:#9a9a9a;--line:#2b2b2b;--soft:#222;--review:#8a8a8a}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
-nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-nav .in{max-width:1100px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:8px 14px;align-items:center;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav b{font-weight:800;margin-right:10px;white-space:nowrap;letter-spacing:-.02em}
-nav a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 10px;border-radius:6px}
-nav a:hover,nav a.go{color:var(--ink);background:var(--soft)}
-main{max-width:1100px;margin:0 auto;padding:20px 14px 90px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-h1{font-size:38px;line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:4px 0 10px;max-width:860px}
-h2{font-size:26px;letter-spacing:-.025em;font-weight:800;margin:48px 0 12px}
-h3{font-size:17px;letter-spacing:-.01em;font-weight:700;margin:0 0 6px}
-.lede{font-size:16.5px;max-width:820px}
-.muted{color:var(--muted)}.small{font-size:12.5px}
-.grid{display:grid;gap:10px}
-.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.kpi .l{color:var(--muted);font-size:13px;margin-top:6px}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--soft)}
-tr:last-child td{border-bottom:0}
-ul,ol{margin:6px 0;padding-left:18px}li{margin:3px 0}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;color:#fff;white-space:nowrap;line-height:1.4}
-.t-dsa{background:var(--dsa)}.t-ml{background:var(--ml)}.t-genai{background:var(--genai)}.t-design{background:var(--design)}.t-lld{background:var(--lld)}.t-fde{background:var(--fde)}.t-review{background:var(--review)}
-.split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 6px}
-.split i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
-/* progress */
-.prog{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:120px;max-width:360px}
-.bar i{display:block;height:100%;background:var(--ink);transition:width .2s}
-.btn{font:500 13px var(--font);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer;min-height:36px}
-.btn:hover{border-color:var(--ink)}
-/* today */
-.today{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:14px 0 6px}
-.tnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:12px}
-.nb{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px var(--font);cursor:pointer;padding:0 12px}
-.nb:disabled{opacity:.35;cursor:default}
-.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
-.ttitle{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
-.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
-.back{font:600 12.5px var(--font);background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
-.tfoot{display:grid;gap:8px;margin-top:10px}
-.tfoot div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13.5px}
-.tfoot b,.wfoot b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
-/* tasks */
-.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}
-.task:first-of-type{border-top:0}
-.task input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:var(--panel)}
-.task input:checked{background:var(--ink);border-color:var(--ink)}
-.task input:checked::after{content:"";width:10px;height:6px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.tb{flex:1;min-width:0}
-.tm{display:flex;gap:6px;align-items:center;margin-bottom:2px}
-.mins{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.tx{font-size:14.5px;overflow-wrap:anywhere}
-.task.done .tx{text-decoration:line-through;color:var(--muted)}
-/* weeks */
-.phase{display:flex;gap:12px;align-items:baseline;margin:28px 0 8px;flex-wrap:wrap}
-.phase h3{font-size:19px;margin:0}
-.week{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
-.week.now{border-color:var(--ink)}
-.week>summary{cursor:pointer;list-style:none;padding:12px 14px;display:grid;grid-template-columns:132px 1fr auto;gap:10px;align-items:center}
-.week>summary::-webkit-details-marker{display:none}
-.wk{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.wk b{color:var(--ink);font-weight:500}
-.th{font-weight:700;letter-spacing:-.01em}
-.wmeta{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
-.badge{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:4px;border:1px solid var(--ink)}
-.dots{display:flex;gap:3px}
-.dots i{width:8px;height:8px;border-radius:50%}
-.pc{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:52px;text-align:right}
-.wbody{padding:0 14px 14px}
-.day{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
-.day.is-today{border:2px solid var(--ink)}
-.dhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 0 4px}
-.dhead b{font-size:14.5px}
-.dh,.dpc{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.dpc{margin-left:auto}
-.wfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.wfoot div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13.5px}
-.syl{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.syl>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
-.syl li{font-size:13.5px;margin:6px 0}
-.gate{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--panel)}
-/* questions */
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
-.filters button{font:500 13px var(--font);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:99px;cursor:pointer}
-.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.q .qq{font-weight:700;letter-spacing:-.01em;margin:6px 0 4px}
-.q .as{font-size:14px;white-space:pre-line}
-.lvl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-left:6px}
-.take{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;padding:22px;border-radius:14px;background:var(--ink);color:var(--bg)}
-input[type=file]{display:none}
-@media (max-width:700px){
-  h1{font-size:24px}h2{font-size:22px;margin-top:40px}
-  .week>summary{grid-template-columns:1fr auto;grid-template-areas:"wk meta" "th th";row-gap:4px}
-  .week>summary .wk{grid-area:wk}.week>summary .wmeta{grid-area:meta}.week>summary .th{grid-area:th}
-  .wbody{padding:0 10px 12px}
-  .day{padding:8px 10px}
-  .wfoot{grid-template-columns:1fr}
-  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
-  table.stack tr:first-child{display:none}
-  table.stack tr{border-bottom:1px solid var(--line);padding:6px 0}
-  table.stack td{border:0;padding:4px 12px}
-  table.stack td::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-  .today{padding:12px}
-  .ttitle{font-size:18px}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+try {
+  var s = JSON.parse(localStorage.getItem("l2-plan-v4") || "null");
+  var t = (s && s.prefs && s.prefs.theme) || "dark";
+  if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-<nav><div class="in"><b>L2 Prep</b>
-<a href="#today" class="go">Today</a><a href="#top">Overview</a><a href="#plan">22 weeks</a><a href="#bar">The bar</a><a href="#tracks">Tracks</a><a href="#mocks">Mocks</a><a href="#questions">Questions</a><a href="#traps">Traps</a>
-</div></nav>
-<main id="app"></main>
-<input type="file" id="imp" accept="application/json,.json">
-<script src="plan.js"></script>
-<script>
-const P = window.PLAN;
-const START = new Date(2026, 11, 14);   // Mon 14 Dec 2026
-const NDAYS = 22 * 7;
-const TR = {dsa:"DSA", ml:"ML", genai:"GenAI", design:"Design", lld:"LLD", fde:"FDE/Behav", review:"Review"};
-const KEY = "l2-plan-v3";
-let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pad = n => String(n).padStart(2, "0");
-const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-const parseIso = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
-const fmtS = d => d.toLocaleDateString("en-GB", {day:"numeric", month:"short"});
-const fmtL = d => d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
-const todayDate = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-const idxOf = d => Math.round((d - START) / 864e5);
-const hrs = m => (Math.round(m / 6) / 10).toString().replace(/\.0$/, "") + " h";
-const tag = t => `<span class="tag t-${t}">${TR[t] || esc(t)}</span>`;
-const trackId = name => { const n = String(name).toLowerCase(); if (TR[n]) return n;
-  if (n.includes("dsa")||n.includes("coding")) return "dsa"; if (n.includes("genai")||n.includes("llm")) return "genai";
-  if (n.includes("lld")||n.includes("machine")) return "lld"; if (n.includes("design")) return "design";
-  if (n.includes("fde")||n.includes("behav")) return "fde"; if (n.includes("ml")) return "ml"; return "review"; };
-
-const WEEKS = P.weeks.slice().sort((a, b) => a.n - b.n);
-const DAYMAP = {};                     // iso -> {w, d}
-WEEKS.forEach(w => (w.days || []).forEach(d => DAYMAP[d.date] = {w, d}));
-const ALLTASKS = [];                   // {k, min}
-WEEKS.forEach(w => (w.days || []).forEach(d => d.tasks.forEach((t, i) => ALLTASKS.push({k: `${d.date}#${i}`, min: t.min, date: d.date, n: w.n}))));
-const gateAfter = n => P.gates.filter(g => g.after_week === n);
-const curIdx = () => Math.min(NDAYS - 1, Math.max(0, idxOf(todayDate())));
-let VIEW = curIdx();
-
-function taskRow(t, k) {
-  const on = !!S[k];
-  return `<label class="task${on ? " done" : ""}"><input type="checkbox" data-k="${k}"${on ? " checked" : ""} aria-label="done"><span class="tb"><span class="tm">${tag(t.track)}<span class="mins">${t.min} min</span></span><span class="tx">${esc(t.task)}</span></span></label>`;
-}
-function dayTasks(d) { return d.tasks.map((t, i) => taskRow(t, `${d.date}#${i}`)).join(""); }
-
-function header() {
-  const h = P.hours, split = h.split.map(x => ({...x, id: trackId(x.track)}));
-  return `<section id="top">
-  <div class="muted small">22 weeks · Mon 14 Dec 2026 → Sun 16 May 2027</div>
-  <h1>Worst-case prep for L2 AI/ML · Applied AI · FDE at 60–70 LPA</h1>
-  <section id="today"></section>
-  <p class="lede" style="margin-top:18px">${esc(P.summary)}</p>
-  <div class="grid g4" style="margin-top:14px">
-    <div class="card kpi"><div class="v">${h.total_week_h} h</div><div class="l">per week · ${h.weekday_h} h weekdays · ${h.weekend_h} h/day weekends</div></div>
-    <div class="card kpi"><div class="v">22</div><div class="l">weeks · ${P.gates.length} gates · ${P.mocks.length} mocks</div></div>
-    <div class="card kpi"><div class="v">Holidays</div><div class="l">Fri 25 Dec, Fri 1 Jan = deep-work days · Sankranti week W5 light</div></div>
-    <div class="card kpi"><div class="v">60–70L</div><div class="l">TC target · L4 / SDE2 / MLE2 / Applied AI</div></div>
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Plan navigation"></aside>
+  <div id="scrim" class="scrim" aria-hidden="true"></div>
+  <div class="main-col">
+    <header id="topbar" class="topbar"></header>
+    <main id="main" class="main" tabindex="-1"><p class="boot">Loading the plan…</p></main>
   </div>
-  <div class="card" style="margin-top:10px">
-    <h3>Weekly split</h3>
-    <div class="split">${split.map(x => `<i style="width:${x.pct}%;background:var(--${x.id})" title="${TR[x.id]} ${x.pct}%"></i>`).join("")}</div>
-    <div class="legend">${split.map(x => `<span><i style="background:var(--${x.id})"></i>${TR[x.id]} ${x.pct}%</span>`).join("")}</div>
-    <ul style="margin-top:10px">${h.daily_template.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
-  </div>
-  <div class="prog"><b>Overall</b><div class="bar"><i id="pb"></i></div><span id="pt" class="muted"></span></div>
-  <div class="prog"><button class="btn" id="bexp">Export progress</button><button class="btn" id="bimp">Import</button><button class="btn" id="brst">Reset</button><span class="small muted">Ticks save in this browser only (phone and laptop keep separate progress; use Export/Import to move it).</span></div>
-  </section>`;
-}
-
-function renderToday() {
-  const el = document.getElementById("today"); if (!el) return;
-  const d = addDays(START, VIEW), key = iso(d), rec = DAYMAP[key];
-  const tIdx = idxOf(todayDate()), isToday = VIEW === tIdx;
-  let label = isToday ? "Today" : (VIEW === tIdx + 1 ? "Tomorrow" : (VIEW === tIdx - 1 ? "Yesterday" : fmtL(d)));
-  if (tIdx < 0 && VIEW === 0) label = `Starts ${fmtL(START)}`;
-  if (tIdx >= NDAYS && VIEW === NDAYS - 1) label = "Plan finished · last day";
-  if (!rec) { el.innerHTML = `<div class="today">No plan for ${esc(key)}.</div>`; return; }
-  const {w, d: day} = rec, done = day.tasks.reduce((a, t, i) => a + (S[`${day.date}#${i}`] ? t.min : 0), 0);
-  const dow = d.getDay();
-  el.innerHTML = `<div class="today">
-    <div><div class="eyebrow">${[label === fmtL(d) ? "" : esc(label), fmtL(d), "W" + w.n, hrs(day.budget_min)].filter(Boolean).join(" · ")}</div>
-      <div class="ttitle">${esc(w.theme)}</div>${day.note ? `<span class="chip">${esc(day.note)}</span>` : ""}</div>
-    <div style="margin-top:8px">${dayTasks(day)}</div>
-    <div class="prog" style="margin-top:4px"><div class="bar"><i style="width:${Math.round(100 * done / day.budget_min)}%"></i></div><span class="muted small">${done} / ${day.budget_min} min</span></div>
-    <div class="tnav"><button class="nb" id="tprev" ${VIEW <= 0 ? "disabled" : ""}>‹ Prev day</button><button class="nb" id="tback" ${isToday || tIdx < 0 || tIdx >= NDAYS ? "disabled" : ""}>Today</button><button class="nb" id="tnext" ${VIEW >= NDAYS - 1 ? "disabled" : ""}>Next day ›</button></div>
-    ${(dow === 6 || dow === 0) ? `<div class="tfoot">${`<div><b>Weekend deliverable</b>${esc(w.weekend)}</div>`}${dow === 0 ? `<div><b>End-of-week check</b>${esc(w.check)}</div>` : ""}</div>` : ""}
-  </div>`;
-  document.getElementById("tprev").onclick = () => { VIEW = Math.max(0, VIEW - 1); renderToday(); };
-  document.getElementById("tnext").onclick = () => { VIEW = Math.min(NDAYS - 1, VIEW + 1); renderToday(); };
-  document.getElementById("tback").onclick = () => { VIEW = curIdx(); renderToday(); };
-}
-
-function phaseOf(n) {
-  return P.phases.find(p => { const m = String(p.weeks).match(/(\d+)\D+(\d+)/); if (m) return n >= +m[1] && n <= +m[2]; const k = String(p.weeks).match(/(\d+)/); return k && +k[1] === n; });
-}
-function weeks() {
-  const tIdx = idxOf(todayDate()), curW = Math.floor(Math.min(NDAYS - 1, Math.max(0, tIdx)) / 7) + 1;
-  let html = `<section id="plan"><h2>22-week plan</h2><p class="muted small">Each week opens into 7 days. Tick tasks here or in the Today card. Weekly syllabus is at the bottom of each week.</p>`;
-  let last = null;
-  WEEKS.forEach(w => {
-    const ph = phaseOf(w.n);
-    if (ph && ph !== last) { html += `<div class="phase"><h3>${esc(ph.name)}</h3><span class="muted">W${esc(String(ph.weeks).replace(/^W/i, ""))} · ${esc(ph.objective)}</span></div>`; last = ph; }
-    const s = addDays(START, 7 * (w.n - 1)), e = addDays(s, 6);
-    const tracks = [...new Set((w.days || []).flatMap(d => d.tasks.map(t => t.track)).filter(t => t !== "review"))];
-    const notes = (w.days || []).map(d => d.note || "").join(" ");
-    const badges = [/holiday/i.test(notes) ? "holiday" : "", /Sankranti|Bhogi|Kanuma/.test(notes) ? "Sankranti" : "", gateAfter(w.n).length ? "gate" : "", w.n === 22 ? "taper" : ""].filter(Boolean);
-    html += `<details class="week${w.n === curW ? " now" : ""}" id="w${w.n}" data-w="${w.n}"${w.n === curW ? " open" : ""}><summary>
-      <span class="wk"><b>W${w.n}</b> · ${fmtS(s)}–${fmtS(e)}</span><span class="th">${esc(w.theme)}</span>
-      <span class="wmeta">${badges.map(b => `<span class="badge">${b}</span>`).join("")}<span class="dots">${tracks.map(t => `<i style="background:var(--${t})" title="${TR[t]}"></i>`).join("")}</span><span class="pc" data-wpc="${w.n}"></span></span></summary>
-      <div class="wbody">
-      ${(w.days || []).map(d => { const dd = parseIso(d.date); return `<div class="day${idxOf(dd) === tIdx ? " is-today" : ""}" id="d${d.date}">
-        <div class="dhead"><b>${fmtL(dd)}</b><span class="dh">${hrs(d.budget_min)}</span>${d.note ? `<span class="chip">${esc(d.note)}</span>` : ""}<span class="dpc" data-dpc="${d.date}"></span></div>
-        ${dayTasks(d)}</div>`; }).join("")}
-      <div class="wfoot"><div><b>Weekend deliverable</b>${esc(w.weekend)}</div><div><b>End-of-week check</b>${esc(w.check)}</div></div>
-      <details class="syl"><summary>Week syllabus (${w.items.length} items)</summary><ol>${w.items.map(it => `<li>${tag(it.track)} ${esc(it.task)}</li>`).join("")}</ol></details>
-      </div></details>`;
-    gateAfter(w.n).forEach(g => {
-      html += `<div class="gate"><h3>⛳ Gate after W${g.after_week} · ${fmtL(e)}</h3><ul>${g.pass.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="small"><b>If missed:</b> ${esc(g.if_missed)}</p></div>`;
-    });
-  });
-  return html + `</section>`;
-}
-function bar() {
-  return `<section id="bar"><h2>The bar: worst-case loops</h2><table class="stack"><tr><th>Target</th><th>Loop</th><th>What kills candidates</th></tr>
-  ${P.bar.map(b => `<tr><td data-l="Target"><b>${esc(b.target)}</b></td><td data-l="Loop">${esc(b.loop)}</td><td data-l="What kills candidates">${esc(b.kills)}</td></tr>`).join("")}</table></section>`;
-}
-function tracks() {
-  return `<section id="tracks"><h2>Tracks &amp; exit criteria</h2><div class="grid g3">
-  ${P.tracks.map(t => `<div class="card" style="border-top:4px solid var(--${t.id})"><h3>${tag(t.id)} ${esc(t.name)}</h3><p class="small">${esc(t.goal)}</p>
-  <b class="small">Exit criteria</b><ul class="small">${t.exit_criteria.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-  <b class="small">Resources</b><ul class="small muted">${t.resources.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
-  </div></section>`;
-}
-function mocks() {
-  return `<section id="mocks"><h2>Mock schedule</h2><table class="stack"><tr><th>Week</th><th>Type</th><th>Format</th></tr>
-  ${P.mocks.slice().sort((a, b) => a.week - b.week).map(m => `<tr><td data-l="Week" class="wk"><b>W${m.week}</b> · ${fmtS(addDays(START, 7 * (m.week - 1)))}</td><td data-l="Type"><b>${esc(m.type)}</b></td><td data-l="Format">${esc(m.format)}</td></tr>`).join("")}</table></section>`;
-}
-let QF = {t: "all", l: "all"};
-const QL = {screen: "Screening", onsite: "Onsite / design", deep_followup: "Deep follow-up"};
-function questionsInner() {
-  const qs = P.questions.filter(q => (QF.t === "all" || q.track === QF.t) && (QF.l === "all" || q.level === QF.l));
-  return `<div class="filters">${["all", ...Object.keys(TR).filter(t => t !== "review")].map(t => `<button data-qt="${t}" class="${QF.t === t ? "on" : ""}">${t === "all" ? "All tracks" : TR[t]}</button>`).join("")}</div>
-  <div class="filters">${["all", "screen", "onsite", "deep_followup"].map(l => `<button data-ql="${l}" class="${QF.l === l ? "on" : ""}">${l === "all" ? "All levels" : QL[l]}</button>`).join("")}</div>
-  <div class="grid g3">${qs.map(q => `<div class="q">${tag(q.track)}<span class="lvl">${QL[q.level]}</span><div class="qq">${esc(q.q)}</div><div class="as">${esc(q.answer_shape)}</div></div>`).join("")}</div>`;
-}
-function traps() {
-  return `<section id="traps"><h2>Traps</h2><table class="stack"><tr><th>Trap</th><th>Fix</th></tr>
-  ${P.traps.map(t => `<tr><td data-l="Trap">${esc(t.trap)}</td><td data-l="Fix">${esc(t.fix)}</td></tr>`).join("")}</table>
-  <h2>Say this in the room</h2><div class="take">“${esc(P.takeaway.replace(/^["“]|["”]$/g, ""))}”</div></section>`;
-}
-
-function refreshProgress() {
-  let tot = 0, done = 0; const wk = {}, dy = {};
-  ALLTASKS.forEach(t => {
-    tot += t.min; const on = !!S[t.k]; if (on) done += t.min;
-    (wk[t.n] ||= [0, 0]); wk[t.n][1]++; if (on) wk[t.n][0]++;
-    (dy[t.date] ||= [0, 0]); dy[t.date][1] += t.min; if (on) dy[t.date][0] += t.min;
-  });
-  const p = tot ? Math.round(100 * done / tot) : 0;
-  const pb = document.getElementById("pb"); if (pb) pb.style.width = p + "%";
-  const pt = document.getElementById("pt"); if (pt) pt.textContent = `${p}% · ${hrs(done)} of ${hrs(tot)}`;
-  document.querySelectorAll("[data-wpc]").forEach(el => { const v = wk[el.dataset.wpc] || [0, 0]; el.textContent = `${v[0]}/${v[1]}`; });
-  document.querySelectorAll("[data-dpc]").forEach(el => { const v = dy[el.dataset.dpc] || [0, 0]; el.textContent = v[0] ? `${v[0]}/${v[1]} min` : ""; });
-}
-
-function draw() {
-  document.getElementById("app").innerHTML = header() + weeks() + bar() + tracks() + mocks()
-    + `<section id="questions"><h2>Question bank &amp; answer shapes</h2><div id="qwrap">${questionsInner()}</div></section>` + traps();
-  renderToday(); refreshProgress();
-  document.getElementById("bexp").onclick = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({key: KEY, exported: new Date().toISOString(), ticks: S}, null, 1)], {type: "application/json"}));
-    a.download = `l2-prep-progress-${iso(todayDate())}.json`; a.click();
-  };
-  document.getElementById("bimp").onclick = () => document.getElementById("imp").click();
-  document.getElementById("brst").onclick = () => { if (confirm("Clear all ticks on this device?")) { S = {}; save(); draw(); } };
-}
-
-document.addEventListener("change", e => {
-  const el = e.target;
-  if (el.matches && el.matches("input[data-k]")) {
-    const k = el.dataset.k;
-    if (el.checked) S[k] = 1; else delete S[k];
-    save();
-    document.querySelectorAll(`input[data-k="${k}"]`).forEach(x => { x.checked = el.checked; x.closest(".task").classList.toggle("done", el.checked); });
-    refreshProgress();
-    if (el.closest("#today")) { const bar = el.closest(".today").querySelector(".prog .bar i"); if (bar) renderToday(); }
-  } else if (el.id === "imp" && el.files && el.files[0]) {
-    el.files[0].text().then(txt => { try { const j = JSON.parse(txt); const t = j.ticks || j; Object.keys(t).forEach(k => { if (t[k]) S[k] = 1; }); save(); draw(); } catch (err) { alert("Not a valid progress file."); } el.value = ""; });
-  }
-});
-document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("[data-qt],[data-ql]"); if (!b) return;
-  if (b.dataset.qt) QF.t = b.dataset.qt; if (b.dataset.ql) QF.l = b.dataset.ql;
-  document.getElementById("qwrap").innerHTML = questionsInner();
-});
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { const c = curIdx(); if (c !== VIEW && document.activeElement?.closest?.("#today") == null) { VIEW = c; renderToday(); } } });
-draw();
-</script>
+  <nav id="bottombar" class="bottombar" aria-label="Quick navigation"></nav>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This plan needs JavaScript enabled.</p></noscript>
 </body>
 </html>
