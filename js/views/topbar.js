@@ -1,4 +1,5 @@
 import { h, icon, fmtDay } from "../dom.js";
+import { describe } from "../sync.js";
 import { todayInPlan } from "../model.js";
 import { dayHref, weekHref, REF_PAGES } from "../router.js";
 import { miniRing, pgText } from "./ui.js";
@@ -30,6 +31,23 @@ function crumbs(app, route) {
 export function renderTopbar(app, route) {
   const planToday = todayInPlan(app.model);
   const onToday = route.name === "day" && route.date === planToday;
+  const syncBtn = app.sync.connected()
+    ? [
+        h(
+          "button",
+          {
+            class: "icon-btn tb-sync",
+            type: "button",
+            "aria-label": "Sync status",
+            dataset: { sync: "" },
+            onpointerenter: (e) => (e.currentTarget.title = `Sync: ${describe(app.sync.status)}`),
+            onclick: () => app.openSettings(),
+          },
+          icon("cloud"),
+          h("span", { class: "sync-dot" })
+        ),
+      ]
+    : [];
   app.els.topbar.replaceChildren(
     h("button", { class: "icon-btn tb-menu", type: "button", "aria-label": "Toggle navigation", title: "Toggle sidebar ( [ )", onclick: () => app.toggleSidebar() }, icon("sidebar")),
     h("nav", { class: "crumbs", "aria-label": "Breadcrumb" }, crumbs(app, route)),
@@ -49,6 +67,7 @@ export function renderTopbar(app, route) {
       h("kbd", { text: IS_MAC ? "⌘K" : "Ctrl K" })
     ),
     h("a", { class: `btn tb-today${onToday ? " is-on" : ""}`, href: dayHref(planToday), title: "Jump to today ( T )" }, icon("today"), h("span", { text: "Today" })),
+    ...syncBtn,
     h("button", { class: "icon-btn tb-tools", type: "button", "aria-label": "Tools", title: "Error log, numbers, stories, scores ( E )", onclick: () => app.openTools() }, icon("tool"), h("span", { class: "dot-badge", dataset: { stat: "dueDot" } })),
     h("button", { class: "icon-btn tb-settings", type: "button", "aria-label": "Settings", title: "Settings & backup", onclick: () => app.openSettings() }, icon("sliders"))
   );

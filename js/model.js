@@ -1,4 +1,4 @@
-import { fmtDay, lcNumbers, todayISO } from "./dom.js";
+import { fmtDay, problemRefs, problemTitle, todayISO } from "./dom.js";
 
 export const TRACKS = {
   dsa: { label: "DSA", name: "DSA / Coding" },
@@ -139,6 +139,7 @@ export function norm(s) {
     .toLowerCase()
     .replace(/[–—]/g, "-")
     .replace(LC_NORM, " lc#$1 ")
+    .replace(/\bcses\s*#?(\d{3,4})(?!\d)/g, " cses#$1 ")
     .replace(/\bw(?:eek|k)?\s?(\d{1,2})(?![\d.])/g, " wk#$1 ")
     .replace(/\b(?:ch(?:apter)?s?|sec(?:tion)?s?|§)\.?\s*(\d{1,2})(?:\s*-\s*(\d{1,2}))?((?:\s*(?:,|and)\s*\d{1,2}(?![\d.]))*)/g, (_, a, b, rest) => {
       const out = [];
@@ -151,12 +152,13 @@ export function norm(s) {
     .replace(/\s+/g, " ");
 }
 
+const refTitles = (text) => problemRefs(text).map(problemTitle).join(" ");
+
 export function buildSearchIndex(m) {
-  const lc = m.data.lc;
   const docs = [];
   for (const t of m.tasks) {
-    const text = [t.title, t.objective, ...t.checklist, ...t.protocol].join(" \n ");
-    const lcTitles = lcNumbers(text).map((n) => (lc[n] ? lc[n].t : "")).join(" ");
+    const text = [t.title, t.objective, ...t.checklist, ...t.protocol, ...(t.ideas || [])].join(" \n ");
+    const lcTitles = refTitles(text);
     const hay = norm(
       [text, t.resources.map((r) => r.label).join(" "), lcTitles, TRACKS[t.track].label, fmtDay(t.date), fmtDay(t.date, "long"), `w${t.week}`].join(" \n ")
     );
@@ -164,7 +166,7 @@ export function buildSearchIndex(m) {
   }
   for (const w of m.data.weeks) {
     w.items.forEach((it, k) => {
-      const lcTitles = lcNumbers(it.text).map((n) => (lc[n] ? lc[n].t : "")).join(" ");
+      const lcTitles = refTitles(it.text);
       docs.push({ kind: "item", w, it, k, hay: norm(`${it.text} ${lcTitles} ${w.theme} w${w.n} ${TRACKS[it.track].label}`), title: norm(w.theme) });
     });
   }
@@ -217,9 +219,9 @@ export function search(docs, q, { tracks, status, progress, limit = 400 }) {
   return out;
 }
 
-export function snippet(m, t, toks) {
+export function snippet(t, toks) {
   if (!toks.length) return "";
-  const lines = [t.objective, ...t.checklist, ...t.protocol];
+  const lines = [t.objective, ...t.checklist, ...t.protocol, ...(t.ideas || [])];
   let best = "";
   let score = 0;
   for (const line of lines) {
@@ -231,10 +233,9 @@ export function snippet(m, t, toks) {
     }
   }
   if (best) return best;
-  const lc = m.data.lc;
-  for (const n of lcNumbers(lines.join(" "))) {
-    const e = lc[n];
-    if (e && toks.some((tok) => norm(e.t).includes(tok))) return `LC ${n} — ${e.t}`;
+  for (const ref of problemRefs(lines.join(" "))) {
+    const title = problemTitle(ref);
+    if (title && toks.some((tok) => norm(title).includes(tok))) return `${ref} — ${title}`;
   }
   const r = t.resources.find((x) => toks.some((tok) => norm(x.label).includes(tok)));
   return r ? r.label : "";

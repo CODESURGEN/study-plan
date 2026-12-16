@@ -10,7 +10,6 @@ export const TOOL_META = {
 };
 
 export function taskCard(app, t, opts = {}) {
-  const lc = app.lc;
   const ref = `task:${t.key}`;
   const toggleAll = () => {
     const p = app.progress().task.get(t.key);
@@ -39,8 +38,8 @@ export function taskCard(app, t, opts = {}) {
         h("span", { class: "meta-item meta-count" }, pgText(ref, "frac"), " done"),
         opts.showDate ? h("span", { class: "meta-item", text: opts.showDate }) : null
       ),
-      h("h3", { class: "task-title", id: `tt-${t.date}-${t.i}` }, rich(t.title, lc)),
-      t.objective ? h("p", { class: "task-obj" }, rich(t.objective, lc)) : null
+      h("h3", { class: "task-title", id: `tt-${t.date}-${t.i}` }, rich(t.title)),
+      t.objective ? h("p", { class: "task-obj" }, rich(t.objective)) : null
     )
   );
 
@@ -54,7 +53,7 @@ export function taskCard(app, t, opts = {}) {
         "li",
         { class: "ck" },
         h("input", { type: "checkbox", class: "ck-input", id, dataset: { ck: key }, onchange: (e) => app.store.setItem(key, e.target.checked) }),
-        h("label", { class: "ck-label", for: id }, h("span", { class: "ck-box", "aria-hidden": "true" }, icon("check")), h("span", { class: "ck-text" }, rich(c, lc)))
+        h("label", { class: "ck-label", for: id }, h("span", { class: "ck-box", "aria-hidden": "true" }, icon("check")), h("span", { class: "ck-text" }, rich(c)))
       );
     })
   );
@@ -64,7 +63,16 @@ export function taskCard(app, t, opts = {}) {
         "details",
         { class: "proto", open: app.store.pref("protoOpen") || null },
         h("summary", {}, icon("chevR", "proto-chev"), h("span", { text: "How to approach" }), h("span", { class: "count", text: t.protocol.length })),
-        h("ul", { class: "proto-list" }, t.protocol.map((p) => h("li", {}, rich(p, lc))))
+        h("ul", { class: "proto-list" }, t.protocol.map((p) => h("li", {}, rich(p))))
+      )
+    : null;
+
+  const ideas = t.ideas && t.ideas.length
+    ? h(
+        "details",
+        { class: "proto ideas" },
+        h("summary", {}, icon("chevR", "proto-chev"), h("span", { text: "Key ideas" }), h("span", { class: "ideas-hint", text: "open after you've tried" }), h("span", { class: "count", text: t.ideas.length })),
+        h("ul", { class: "proto-list" }, t.ideas.map((p) => h("li", {}, rich(p))))
       )
     : null;
 
@@ -85,5 +93,5 @@ export function taskCard(app, t, opts = {}) {
         )
       : null;
 
-  return h("article", { class: `task tr-${t.track}`, id: `task-${t.i}`, dataset: { pg: ref } }, head, h("div", { class: "task-body" }, list, proto, foot));
+  return h("article", { class: `task tr-${t.track}`, id: `task-${t.i}`, dataset: { pg: ref } }, head, h("div", { class: "task-body" }, list, proto, ideas, foot));
 }

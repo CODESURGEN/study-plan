@@ -1,7 +1,8 @@
 import data from "../data/plan.js";
-import { $, h, fmtDay, fmtHours, todayISO } from "./dom.js";
+import { $, h, fmtDay, fmtHours, todayISO, setCatalog } from "./dom.js";
 import { buildModel, computeProgress, clampDate, todayInPlan, streak } from "./model.js";
 import { createStore, dueCount } from "./store.js";
+import { createSync, describe } from "./sync.js";
 import { parseRoute, dayHref, weekHref } from "./router.js";
 import { renderSidebar } from "./views/sidebar.js";
 import { renderTopbar, renderBottombar } from "./views/topbar.js";
@@ -13,8 +14,10 @@ import { openTools } from "./views/tools.js";
 import { openSettings, openHelp } from "./views/settings.js";
 import { layerOpen, closeLayer, toast } from "./views/ui.js";
 
+setCatalog({ lc: data.lc, cses: data.cses || {} });
 const model = buildModel(data);
 const store = createStore(model);
+const sync = createSync(store);
 const els = {
   app: $("#app"),
   sidebar: $("#sidebar"),
@@ -38,8 +41,8 @@ const FMT = {
 const app = {
   model,
   store,
+  sync,
   data,
-  lc: data.lc,
   els,
   P: null,
   route: null,
@@ -105,6 +108,18 @@ function paint(root = document) {
   const done = store.state.done;
   for (const el of root.querySelectorAll("[data-ck]")) el.checked = !!done[el.dataset.ck];
   paintStats(root);
+}
+
+function paintSync() {
+  if (!!els.topbar.querySelector(".tb-sync") !== sync.connected()) {
+    renderTopbar(app, app.route);
+    paint(els.topbar);
+  }
+  const st = sync.status;
+  for (const el of document.querySelectorAll("[data-sync]")) {
+    el.dataset.state = st.state;
+    el.title = `Sync: ${describe(st)}`;
+  }
 }
 
 function paintStats(root = document) {
@@ -178,6 +193,7 @@ function render() {
   renderTopbar(app, r);
   renderBottombar(app, r);
   paint();
+  paintSync();
   document.title = titleFor(r);
   if (mobileMQ.matches) toggleSidebar(false);
   const target =
@@ -319,7 +335,11 @@ store.subscribe((type, detail) => {
     recompute();
     applyTheme();
     syncSidebarMode();
-    render();
+    const active = document.activeElement;
+    if (detail === "sync" && typing(active) && els.main.contains(active)) {
+      paint();
+      active.addEventListener("blur", () => render(), { once: true });
+    } else render();
   }
 });
 
@@ -339,6 +359,8 @@ els.sidebar.addEventListener("click", (e) => {
 });
 bindSwipe();
 render();
+sync.subscribe(paintSync);
+sync.start();
 if (store.state.migrated) {
   toast(`Carried over ${store.state.migrated} ticked sessions from the previous version`);
   store.clearMigrated();

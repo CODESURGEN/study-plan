@@ -8,15 +8,15 @@ function pageHead(title, sub, extra) {
 }
 
 function overview(app) {
-  const { data, model, lc } = app;
+  const { data, model } = app;
   const meta = data.meta;
-  const lcCount = Object.keys(data.lc).length;
+  const probCount = Object.keys(data.lc).length + Object.keys(data.cses || {}).length;
   const stats = [
     [String(data.weeks.length), "weeks"],
     [String(model.days.length), "days"],
     [String(model.tasks.length), "sessions"],
     [fmtHours(model.totalMinutes, 0), "hours"],
-    [String(lcCount), "LeetCode problems"],
+    [String(probCount), "linked problems"],
   ];
   const split = meta.hours.split;
   return h(
@@ -32,7 +32,7 @@ function overview(app) {
       h("div", { class: "split-legend" }, split.map((s) => h("span", { class: `legend tr-${s.track}` }, h("i"), `${TRACKS[s.track].label} ${s.pct}%`))),
       h("p", { class: "muted small", text: `${meta.hours.weekday} h on weekdays, ${meta.hours.weekend} h per weekend day, ${meta.hours.week} h per standard week.` })
     ),
-    section("Weekly template", "today", h("ul", { class: "plain-list" }, meta.hours.template.map((t) => h("li", {}, rich(t, lc))))),
+    section("Weekly template", "today", h("ul", { class: "plain-list" }, meta.hours.template.map((t) => h("li", {}, rich(t))))),
     section(
       "Phases",
       "layers",
@@ -58,7 +58,7 @@ function overview(app) {
         "div",
         { class: "acc-list" },
         data.bar.map((b) =>
-          h("details", { class: "acc" }, h("summary", {}, icon("chevR", "acc-chev"), h("b", { text: b.target })), h("div", { class: "acc-body" }, h("p", {}, h("span", { class: "label", text: "Loop" }), rich(b.loop, lc)), h("p", {}, h("span", { class: "label label-bad", text: "Kills" }), rich(b.kills, lc))))
+          h("details", { class: "acc" }, h("summary", {}, icon("chevR", "acc-chev"), h("b", { text: b.target })), h("div", { class: "acc-body" }, h("p", {}, h("span", { class: "label", text: "Loop" }), rich(b.loop)), h("p", {}, h("span", { class: "label label-bad", text: "Kills" }), rich(b.kills))))
         )
       )
     )
@@ -66,7 +66,7 @@ function overview(app) {
 }
 
 function tracks(app) {
-  const { data, lc } = app;
+  const { data } = app;
   return h(
     "div",
     { class: "view view-ref" },
@@ -77,14 +77,14 @@ function tracks(app) {
         { class: `track-card tr-${t.id}` },
         h("div", { class: "track-card-head" }, trackBadge(t.id), h("h2", { text: t.name }), h("span", { class: "track-pg" }, pgText(`track:${t.id}`, "tasks"), " sessions · ", pgText(`track:${t.id}`, "hours"))),
         bar(`track:${t.id}`, "bar-track"),
-        h("p", { class: "track-goal" }, rich(t.goal, lc)),
-        t.exitCriteria.length ? h("div", {}, h("h3", { class: "mini-title", text: "Exit criteria" }), h("ul", { class: "plain-list" }, t.exitCriteria.map((c) => h("li", {}, rich(c, lc))))) : null,
+        h("p", { class: "track-goal" }, rich(t.goal)),
+        t.exitCriteria.length ? h("div", {}, h("h3", { class: "mini-title", text: "Exit criteria" }), h("ul", { class: "plain-list" }, t.exitCriteria.map((c) => h("li", {}, rich(c))))) : null,
         t.resources.length
           ? h(
               "div",
               {},
               h("h3", { class: "mini-title", text: "Resources" }),
-              h("ul", { class: "track-res" }, t.resources.map((r) => h("li", {}, h("span", { class: "track-res-text" }, rich(r.text, lc)), r.links.length ? h("span", { class: "res-row" }, r.links.map(resChip)) : null)))
+              h("ul", { class: "track-res" }, t.resources.map((r) => h("li", {}, h("span", { class: "track-res-text" }, rich(r.text)), r.links.length ? h("span", { class: "res-row" }, r.links.map(resChip)) : null)))
             )
           : null
       )
@@ -123,7 +123,7 @@ const LEVELS = [
 const LEVEL_LABEL = { screen: "Screen", onsite: "Onsite", deep_followup: "Deep follow-up" };
 
 function questions(app, route) {
-  const { data, lc } = app;
+  const { data } = app;
   const st = app.ui.questions;
   const list = h("div", { class: "acc-list" });
   const count = h("span", { class: "muted small" });
@@ -140,7 +140,7 @@ function questions(app, route) {
               "details",
               { class: "acc qa", id: `q-${k}`, open: route.focus === k || null },
               h("summary", {}, icon("chevR", "acc-chev"), h("span", { class: "qa-q" }, h("span", { class: "qa-tags" }, trackBadge(q.track), h("span", { class: "badge", text: LEVEL_LABEL[q.level] || q.level })), h("span", { text: q.q }))),
-              h("div", { class: "acc-body" }, h("p", {}, rich(q.answer, lc)))
+              h("div", { class: "acc-body" }, h("p", {}, rich(q.answer)))
             )
           )
         : [empty("No questions match these filters.")])
@@ -178,7 +178,7 @@ function questions(app, route) {
 }
 
 function traps(app) {
-  const { data, lc } = app;
+  const { data } = app;
   return h(
     "div",
     { class: "view view-ref" },
@@ -186,7 +186,7 @@ function traps(app) {
     h(
       "ol",
       { class: "trap-list" },
-      data.traps.map((t) => h("li", { class: "trap" }, h("p", { class: "trap-q" }, rich(t.trap, lc)), h("p", { class: "trap-fix" }, h("span", { class: "label label-ok", text: "Fix" }), rich(t.fix, lc))))
+      data.traps.map((t) => h("li", { class: "trap" }, h("p", { class: "trap-q" }, rich(t.trap)), h("p", { class: "trap-fix" }, h("span", { class: "label label-ok", text: "Fix" }), rich(t.fix))))
     )
   );
 }

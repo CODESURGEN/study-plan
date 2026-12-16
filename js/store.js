@@ -2,6 +2,7 @@ import { todayISO, addDays, uid } from "./dom.js";
 
 const KEY = "l2-plan-v4";
 const V3 = "l2-plan-v3";
+const SYNCED = ["done", "activity", "notes", "errors", "numbers", "stories", "scores"];
 
 export const STORY_COLUMNS = ["Amazon LPs", "Anthropic values", "Googleyness", "MS AA", "Atlassian values", "Uber leadership", "Scale Credo", "Palantir"];
 
@@ -156,7 +157,7 @@ export function createStore(model) {
     const next = parse(e.newValue);
     if (next && next.v === 4) {
       state = hydrate(next);
-      emit("external");
+      emit("external", "storage");
     }
   });
 
@@ -214,7 +215,7 @@ export function createStore(model) {
       if (i >= 0) list[i] = { ...list[i], ...rec };
       else list.unshift({ ...rec, id: rec.id || uid() });
       persist();
-      if (!silent) emit("tools", name);
+      emit(silent ? "quiet" : "tools", name);
     },
     remove(name, id) {
       const list = arr(name);
@@ -227,6 +228,14 @@ export function createStore(model) {
       state.numbers = DEFAULT_NUMBERS.map((r) => ({ id: uid(), ...r }));
       persist();
       emit("tools", "numbers");
+    },
+    syncDoc() {
+      return JSON.parse(JSON.stringify(Object.fromEntries(SYNCED.map((k) => [k, state[k] ?? null]))));
+    },
+    applySync(doc) {
+      for (const k of SYNCED) state[k] = doc[k];
+      persist();
+      emit("external", "sync");
     },
     exportData() {
       return { app: "l2-prep-plan", version: 4, exported: new Date().toISOString(), state };

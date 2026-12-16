@@ -111,7 +111,7 @@ export function openSearch(app, init = {}) {
           lastWeek = t.week;
           out.push(groupHead(`Week ${t.week} · ${app.model.weekMap.get(t.week).theme}`));
         }
-        const snip = snippet(app.model, t, toks);
+        const snip = snippet(t, toks);
         out.push(
           row(
             dayHref(t.date, t.i),

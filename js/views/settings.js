@@ -1,4 +1,5 @@
 import { h, icon, todayISO, fmtRange } from "../dom.js";
+import { describe } from "../sync.js";
 import { openLayer, panelHead, segmented, toast, armed, downloadJSON } from "./ui.js";
 
 export const SHORTCUTS = [
@@ -35,8 +36,76 @@ function sizeOf(obj) {
   }
 }
 
+function syncSection(sync) {
+  const el = h("section", { class: "set-sec set-sync" });
+  let error = "";
+
+  const keyForm = (label) => {
+    const input = h("input", { class: "input sync-key", type: "password", placeholder: "Sync key", "aria-label": "Sync key", autocomplete: "off", spellcheck: "false" });
+    const btn = h("button", { class: "btn btn-primary", type: "submit" }, icon("cloud"), label);
+    return h(
+      "form",
+      {
+        class: "sync-form",
+        onsubmit: async (e) => {
+          e.preventDefault();
+          if (btn.disabled) return;
+          btn.disabled = true;
+          btn.lastChild.textContent = "Connecting…";
+          const res = await sync.connect(input.value);
+          error = res.ok ? "" : res.message;
+          if (res.ok) toast("Sync connected");
+          draw();
+        },
+      },
+      input,
+      btn
+    );
+  };
+
+  function draw() {
+    const st = sync.status;
+    const connected = sync.connected();
+    const head = h("div", { class: "set-row" }, h("h3", { class: "mini-title", text: "Sync" }), connected ? h("span", { class: "sync-state", dataset: { state: st.state }, text: describe(st) }) : null);
+    const kids = connected
+      ? [
+          head,
+          h("p", { class: "muted small", text: "This browser syncs ticks, notes and tool logs through your Redis. Theme and layout stay per device." }),
+          st.state === "auth" ? keyForm("Use new key") : null,
+          h(
+            "div",
+            { class: "set-actions" },
+            h("button", { class: "btn", type: "button", disabled: st.state === "syncing", onclick: () => sync.syncNow() }, icon("refresh"), "Sync now"),
+            h(
+              "button",
+              {
+                class: "btn btn-ghost",
+                type: "button",
+                onclick: () => {
+                  sync.disconnect();
+                  toast("Sync disconnected. Data stays in this browser");
+                },
+              },
+              icon("x"),
+              "Disconnect"
+            )
+          ),
+        ]
+      : [
+          head,
+          h("p", { class: "muted small", text: "Keep ticks, notes and tool logs the same in every browser. Paste the SYNC_KEY you set in Vercel. Theme and layout stay per device." }),
+          keyForm("Connect"),
+          error ? h("p", { class: "sync-msg", role: "alert", text: error }) : null,
+        ];
+    el.replaceChildren(...kids.filter(Boolean));
+  }
+
+  draw();
+  return { el, off: sync.subscribe(draw) };
+}
+
 export function openSettings(app) {
-  const { store, model } = app;
+  const { store, model, sync } = app;
   const s = store.state;
   const stats = [
     [Object.keys(s.done).length, "checklist items ticked"],
@@ -74,6 +143,7 @@ export function openSettings(app) {
     toast("All data erased");
   });
 
+  const syncSec = syncSection(sync);
   const body = h(
     "div",
     { class: "modal-body settings" },
@@ -103,11 +173,12 @@ export function openSettings(app) {
         h("input", { type: "checkbox", checked: !!store.pref("protoOpen"), onchange: (e) => store.setPref("protoOpen", e.target.checked) })
       )
     ),
+    syncSec.el,
     h(
       "section",
       { class: "set-sec" },
-      h("h3", { class: "mini-title", text: "Backup & sync" }),
-      h("p", { class: "muted small", text: "Everything lives in this browser's localStorage. Export a JSON backup to move progress to another device, then import it there. Backups from the old version of this site also import." }),
+      h("h3", { class: "mini-title", text: "Backup" }),
+      h("p", { class: "muted small", text: "Everything is saved in this browser, and in your Redis when sync is on. Export a JSON backup to keep a copy or to move progress between sites. Backups from the old version of this site also import." }),
       h("ul", { class: "set-stats" }, stats.map(([n, l]) => h("li", {}, h("b", { text: n }), h("span", { text: l })))),
       h(
         "div",
@@ -131,9 +202,15 @@ export function openSettings(app) {
       h("p", { class: "muted small", text: `About ${Math.max(1, Math.round(sizeOf(s) / 1024))} KB stored.${store.healthy ? "" : " Storage is full or blocked: export a backup now."}` })
     ),
     h("section", { class: "set-sec" }, h("h3", { class: "mini-title", text: "Keyboard" }), shortcutList()),
-    h("section", { class: "set-sec set-danger" }, h("h3", { class: "mini-title", text: "Danger zone" }), h("div", { class: "set-actions" }, resetProgress, resetAll)),
+    h(
+      "section",
+      { class: "set-sec set-danger" },
+      h("h3", { class: "mini-title", text: "Danger zone" }),
+      sync.connected() ? h("p", { class: "muted small", text: "Sync is on, so these also clear every synced browser." }) : null,
+      h("div", { class: "set-actions" }, resetProgress, resetAll)
+    ),
     h("p", { class: "muted small", text: `Plan ${fmtRange(model.first, model.last)} · ${model.data.weeks.length} weeks · ${model.tasks.length} sessions.` })
   );
 
-  openLayer({ kind: "modal", label: "Settings", cls: "settings-panel", content: [panelHead("Settings", "Theme, backup and shortcuts"), body] });
+  openLayer({ kind: "modal", label: "Settings", cls: "settings-panel", content: [panelHead("Settings", "Theme, sync, backup and shortcuts"), body], onClose: syncSec.off });
 }

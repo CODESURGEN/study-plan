@@ -65,7 +65,7 @@ function notesCard(app, date) {
 }
 
 export function renderDay(app, route) {
-  const { model, lc } = app;
+  const { model } = app;
   const d = model.dayMap.get(route.date);
   const w = model.weekMap.get(d.week);
   const phase = model.data.phases[w.phase];
@@ -133,13 +133,13 @@ export function renderDay(app, route) {
       h("button", { class: "btn btn-sm", type: "button", onclick: () => app.openTools("errors") }, icon("plus"), "Log a miss")
     )
   );
-  const weekend = asideCard("Weekend deliverable", "target", h("p", { class: "aside-text" }, rich(w.weekend, lc)));
-  const check = asideCard("End-of-week check", "check", h("p", { class: "aside-text" }, rich(w.check, lc)));
+  const weekend = asideCard("Weekend deliverable", "target", h("p", { class: "aside-text" }, rich(w.weekend)));
+  const check = asideCard("End-of-week check", "check", h("p", { class: "aside-text" }, rich(w.check)));
   const gate = w.gate
     ? asideCard(
         `Gate after W${w.gate.afterWeek}`,
         "alert",
-        h("div", {}, h("ul", { class: "aside-list" }, w.gate.pass.map((p) => h("li", {}, rich(p, lc)))), h("p", { class: "aside-text muted" }, h("b", { text: "If missed: " }), rich(w.gate.ifMissed, lc))),
+        h("div", {}, h("ul", { class: "aside-list" }, w.gate.pass.map((p) => h("li", {}, rich(p)))), h("p", { class: "aside-text muted" }, h("b", { text: "If missed: " }), rich(w.gate.ifMissed))),
         "is-gate"
       )
     : null;

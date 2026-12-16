@@ -1,4 +1,4 @@
-import { h, icon, rich, fmtDay, todayISO, debounce, lcNumbers } from "../dom.js";
+import { h, icon, rich, fmtDay, todayISO, debounce, problemRefs, problemTitle, problemOptions } from "../dom.js";
 import { ERROR_REASONS, STORY_COLUMNS, SCORE_KINDS, reviewSlots } from "../store.js";
 import { openLayer, panelHead, segmented, empty, toast, armed } from "./ui.js";
 import { TOOL_META } from "./task.js";
@@ -7,22 +7,23 @@ const TABS = ["errors", "numbers", "stories", "scores"];
 
 const field = (label, control, cls = "") => h("label", { class: `field ${cls}`.trim() }, h("span", { class: "field-label", text: label }), control);
 
-function cleanProblem(raw, lc) {
-  const m = /^LC\s?(\d{1,4})(?:\s*[—-].*)?$/i.exec(raw.trim());
-  return m && lc[+m[1]] ? `LC ${+m[1]}` : raw.trim();
+function cleanProblem(raw) {
+  const m = /^(LC|CSES)\s?(\d{1,4})(?:\s*[—-].*)?$/i.exec(raw.trim());
+  const ref = m ? `${m[1].toUpperCase()} ${+m[2]}` : "";
+  return ref && problemTitle(ref) ? ref : raw.trim();
 }
 
 function errorsTab(app, ctx) {
   const st = app.ui.tools;
   const today = todayISO();
   const all = app.store.list("errors");
-  const fromTask = ctx.task ? [...new Set(lcNumbers([ctx.task.title, ...ctx.task.checklist].join(" ")))] : [];
+  const fromTask = ctx.task ? [...new Set(problemRefs([ctx.task.title, ...ctx.task.checklist].join(" ")))] : [];
 
-  const problem = h("input", { class: "input", list: "lc-options", placeholder: "LC 238, or a topic", "aria-label": "Problem", autocomplete: "off" });
+  const problem = h("input", { class: "input", list: "lc-options", placeholder: "LC 238, CSES 1195, or a topic", "aria-label": "Problem", autocomplete: "off" });
   const reason = h("select", { class: "select", "aria-label": "Why it failed" }, ERROR_REASONS.map((r) => h("option", { value: r, text: r })));
   const date = h("input", { class: "input", type: "date", value: today, max: today, "aria-label": "Missed on" });
   const note = h("textarea", { class: "textarea", rows: "2", placeholder: "The fix: the pattern, invariant or edge case that would have cracked it", "aria-label": "Fix or insight" });
-  const datalist = h("datalist", { id: "lc-options" }, Object.entries(app.lc).map(([n, e]) => h("option", { value: `LC ${n} — ${e.t}` })));
+  const datalist = h("datalist", { id: "lc-options" }, problemOptions().map((value) => h("option", { value })));
 
   const form = h(
     "form",
@@ -35,7 +36,7 @@ function errorsTab(app, ctx) {
           problem.focus();
           return;
         }
-        app.store.upsert("errors", { problem: cleanProblem(p, app.lc), reason: reason.value, note: note.value.trim(), created: date.value || today, reviews: {} });
+        app.store.upsert("errors", { problem: cleanProblem(p), reason: reason.value, note: note.value.trim(), created: date.value || today, reviews: {} });
         toast("Logged. Re-solves scheduled at +1, +3, +7 and +21 days.");
       },
     },
@@ -46,14 +47,14 @@ function errorsTab(app, ctx) {
           "div",
           { class: "quick" },
           h("span", { class: "muted small", text: "From this session:" }),
-          fromTask.map((n) =>
+          fromTask.map((ref) =>
             h("button", {
               class: "chip",
               type: "button",
-              text: `LC ${n}`,
-              title: app.lc[n] ? app.lc[n].t : "",
+              text: ref,
+              title: problemTitle(ref),
               onclick: () => {
-                problem.value = `LC ${n}`;
+                problem.value = ref;
                 note.focus();
               },
             })
@@ -94,7 +95,7 @@ function errorsTab(app, ctx) {
             h(
               "div",
               { class: "err-top" },
-              h("span", { class: "err-problem" }, rich(e.problem, app.lc)),
+              h("span", { class: "err-problem" }, rich(e.problem)),
               h("span", { class: "badge", text: e.reason }),
               h("span", { class: "muted small err-date", text: `Missed ${fmtDay(e.created)}` }),
               del

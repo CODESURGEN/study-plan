@@ -81,6 +81,7 @@ const PATHS = {
   calc: "M6 3.5h12v17H6zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01",
   spark: "M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.6 2.6M15.4 15.4L18 18M6 18l2.6-2.6M15.4 8.6L18 6",
   arrowR: "M5 12h14M13 6l6 6-6 6",
+  cloud: "M7.5 19h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.3 9.6 4.75 4.75 0 0 0 7.5 19z",
 };
 
 export function icon(name, cls) {
@@ -158,16 +159,51 @@ export function fmtHours(m, digits = 1) {
   return Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(digits);
 }
 
-export const LC_RX = /\bLC\s?(\d{1,4})(?!\d)/g;
+const CATALOG = { lc: {}, cses: {} };
 
-export function lcNumbers(text) {
-  return Array.from(text.matchAll(LC_RX), (m) => +m[1]);
+export function setCatalog(c) {
+  Object.assign(CATALOG, c);
+}
+
+const PROB_RX = /\b(LC|CSES)\s?(\d{1,4})(?!\d)/g;
+
+export function problemRefs(text) {
+  return Array.from(text.matchAll(PROB_RX), (m) => `${m[1]} ${+m[2]}`);
+}
+
+export function problemTitle(ref) {
+  const [src, n] = ref.split(" ");
+  const e = (src === "LC" ? CATALOG.lc : CATALOG.cses)[n];
+  return e ? e.t : "";
+}
+
+export function problemOptions() {
+  return [
+    ...Object.entries(CATALOG.lc).map(([n, e]) => `LC ${n} — ${e.t}`),
+    ...Object.entries(CATALOG.cses).map(([n, e]) => `CSES ${n} — ${e.t}`),
+  ];
 }
 
 const DIFF = { E: "Easy", M: "Medium", H: "Hard" };
 
-export function lcPill(n, lc) {
-  const e = lc[n];
+function csesPill(n) {
+  const e = CATALOG.cses[n];
+  if (!e) return document.createTextNode(`CSES ${n}`);
+  return h(
+    "span",
+    { class: "lc" },
+    h(
+      "a",
+      { class: "lc-link d-C", href: `https://cses.fi/problemset/task/${n}`, target: "_blank", rel: "noopener noreferrer", title: `CSES ${n} — ${e.t}` },
+      h("span", { class: "lc-num", text: `CSES ${n}` }),
+      h("span", { class: "lc-sep", text: " — " }),
+      h("span", { class: "lc-title", text: e.t })
+    )
+  );
+}
+
+function lcPill(n) {
+  const e = CATALOG.lc[n];
   if (!e) return document.createTextNode(`LC ${n}`);
   const wrap = h("span", { class: "lc" });
   wrap.append(
@@ -203,18 +239,19 @@ export function lcPill(n, lc) {
   return wrap;
 }
 
-export function rich(text, lc) {
+export function rich(text) {
   const frag = document.createDocumentFragment();
   if (!text) return frag;
   let last = 0;
-  for (const m of text.matchAll(LC_RX)) {
+  for (const m of text.matchAll(PROB_RX)) {
     frag.append(text.slice(last, m.index));
     last = m.index + m[0].length;
+    const pill = m[1] === "LC" ? lcPill(+m[2]) : csesPill(+m[2]);
     const tail = /^[,.;:)\]]+/.exec(text.slice(last));
     if (tail) {
-      frag.append(h("span", { class: "nw" }, lcPill(+m[1], lc), tail[0]));
+      frag.append(h("span", { class: "nw" }, pill, tail[0]));
       last += tail[0].length;
-    } else frag.append(lcPill(+m[1], lc));
+    } else frag.append(pill);
   }
   frag.append(text.slice(last));
   return frag;
@@ -225,8 +262,8 @@ export function highlight(text, tokens) {
   const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const parts = [];
   for (const t of tokens) {
-    const m = /^lc#(\d+)$/.exec(t);
-    if (m) parts.push(`LC\\s?${m[1]}(?!\\d)`);
+    const m = /^(lc|cses)#(\d+)$/.exec(t);
+    if (m) parts.push(`${m[1] === "lc" ? "LC" : "CSES"}\\s?${m[2]}(?!\\d)`);
     else if (t.length > 1 && !t.includes("#")) parts.push(esc(t));
   }
   if (!parts.length) {

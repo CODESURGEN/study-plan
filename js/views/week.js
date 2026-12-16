@@ -4,7 +4,7 @@ import { dayHref, weekHref } from "../router.js";
 import { bar, pgText, miniRing, section, trackBadge } from "./ui.js";
 
 export function renderWeek(app, route) {
-  const { model, lc } = app;
+  const { model } = app;
   const w = model.weekMap.get(route.n);
   const phase = model.data.phases[w.phase];
   const today = todayISO();
@@ -63,7 +63,7 @@ export function renderWeek(app, route) {
               "li",
               { class: `syl-item${route.item === it.k ? " is-focus" : ""}`, id: `item-${it.k}` },
               h("span", { class: "syl-h", text: `${it.hours} h` }),
-              h("div", { class: "syl-body" }, h("p", {}, rich(it.text, lc)), it.resources.length ? h("div", { class: "res-row" }, it.resources.map(resChip)) : null)
+              h("div", { class: "syl-body" }, h("p", {}, rich(it.text)), it.resources.length ? h("div", { class: "res-row" }, it.resources.map(resChip)) : null)
             )
           )
         )
@@ -87,14 +87,14 @@ export function renderWeek(app, route) {
     h(
       "div",
       { class: "card-grid" },
-      h("section", { class: "info-card" }, h("h3", { class: "aside-title" }, icon("target"), h("span", { text: "Weekend deliverable" })), h("p", {}, rich(w.weekend, lc))),
-      h("section", { class: "info-card" }, h("h3", { class: "aside-title" }, icon("check"), h("span", { text: "End-of-week check" })), h("p", {}, rich(w.check, lc)))
+      h("section", { class: "info-card" }, h("h3", { class: "aside-title" }, icon("target"), h("span", { text: "Weekend deliverable" })), h("p", {}, rich(w.weekend))),
+      h("section", { class: "info-card" }, h("h3", { class: "aside-title" }, icon("check"), h("span", { text: "End-of-week check" })), h("p", {}, rich(w.check)))
     ),
     w.gate
       ? section(
           `Gate after week ${w.gate.afterWeek}`,
           "alert",
-          h("div", { class: "info-card is-gate" }, h("ul", { class: "gate-list" }, w.gate.pass.map((p) => h("li", {}, rich(p, lc)))), h("p", { class: "muted" }, h("b", { text: "If missed: " }), rich(w.gate.ifMissed, lc)))
+          h("div", { class: "info-card is-gate" }, h("ul", { class: "gate-list" }, w.gate.pass.map((p) => h("li", {}, rich(p)))), h("p", { class: "muted" }, h("b", { text: "If missed: " }), rich(w.gate.ifMissed)))
         )
       : null,
     w.mocks && w.mocks.length
